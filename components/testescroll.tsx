@@ -14,13 +14,18 @@ export const Testescroll = () => {
 
   useGSAP(
     () => {
+      // --- Configuração do Lenis (Smooth Scroll) ---
       const lenis = new Lenis()
+      // Sincroniza o ScrollTrigger do GSAP com o scroll do Lenis
       lenis.on("scroll", () => ScrollTrigger.update())
 
+      // Conecta o GSAP Ticker ao Lenis para que ambos operem no mesmo timing
       const tickerCallback = (time: number) => lenis.raf(time * 1000)
       gsap.ticker.add(tickerCallback)
-      gsap.ticker.lagSmoothing(0)
+      gsap.ticker.lagSmoothing(0) // Garante que não haja saltos bruscos se o frame dropar
 
+      // --- Efeito de Texto (SplitText) ---
+      // Divide o h3 da hero em palavras individuais para animá-las separadamente
       const heroCopySplit = SplitText.create(".hero-copy h3", {
         type: "words",
         wordsClass: "word",
@@ -28,27 +33,32 @@ export const Testescroll = () => {
 
       let isHeroCopyHidden = false
 
+      // --- ScrollTrigger Principal (Seção Hero) ---
       ScrollTrigger.create({
         trigger: ".hero",
-        start: "top, top",
-        end: `+${window.innerHeight * 3.5}px`,
-        pin: true,
-        pinSpacing: false,
-        scrub: 1,
+        start: "top, top", // Inicia quando o topo da hero encosta no topo da tela
+        end: `+${window.innerHeight * 3.5}px`, // Estende o scroll da hero por 3.5 viewports
+        pin: true, // "Fixa" a seção no lugar enquanto o scroll acontece
+        pinSpacing: false, // Permite que a seção seguinte suba "por baixo" ou acompanhe sem espaços
+        scrub: 1, // Suaviza a animação com base no movimento do scroll
         onUpdate: (self) => {
-          const progress = self.progress
-          const heroHeaderProgress = Math.min(progress / 0.29, 1)
+          const progress = self.progress // Valor de 0 a 1 representando o progresso do scroll no trigger
+
+          // (1) Animação do Header (Título H1): sobe conforme o scroll
+          const heroHeaderProgress = Math.min(progress / 0.29, 1) // Completa aos 29% do scroll
           gsap.set(".hero-header", { yPercent: -heroHeaderProgress * 100 })
 
+          // (2) Animação das Palavras (Subtitle): aparecem gradualmente
           const heroWordsProgress = Math.max(
             0,
-            Math.min((progress - 0.20) / 0.21, 1)
+            Math.min((progress - 0.20) / 0.21, 1) // Janela de animação: de 20% a 41% do progresso total
           )
           const totalWord = heroCopySplit.words.length
 
           heroCopySplit.words.forEach((word, i) => {
             const wordStart = i / totalWord
             const wordEnd = (i + 1) / totalWord
+            // Calcula a opacidade individual de cada palavra baseada no progresso atual
             const wordOpacity = Math.max(
               0,
               Math.min(
@@ -59,6 +69,7 @@ export const Testescroll = () => {
             gsap.set(word, { opacity: wordOpacity })
           })
 
+          // (3) Visibilidade do Copy: oculta o texto após certo ponto do scroll
           if (progress > 0.64 && !isHeroCopyHidden) {
             isHeroCopyHidden = true
             gsap.to(".hero-copy h3", { opacity: 0, duration: 0.2 })
@@ -67,23 +78,25 @@ export const Testescroll = () => {
             gsap.to(".hero-copy h3", { opacity: 1, duration: 0.2 })
           }
 
+          // (4) Animação da Imagem Central: diminui e ganha borda arredondada
           const heroImgProgress = Math.max(
             0,
-            Math.min((progress - 0.71) / 0.29, 1)
+            Math.min((progress - 0.71) / 0.29, 1) // Janela de animação: de 71% a 100%
           )
+          // Interpola o tamanho da imagem da viewport inteira para 150px
           const heroImageWidth = gsap.utils.interpolate(
             window.innerWidth,
-            150,
+            250,
             heroImgProgress
           )
           const heroImageHeight = gsap.utils.interpolate(
             window.innerHeight,
-            150,
+            250,
             heroImgProgress
           )
           const heroImgBorderRadius = gsap.utils.interpolate(
-            0,
-            10,
+            0, // Quadrado
+            10, // Arredondado
             heroImgProgress
           )
           gsap.set(".hero-img", {
@@ -94,6 +107,8 @@ export const Testescroll = () => {
         },
       })
 
+      // --- Animação da Seção About (Colunas) ---
+      // Define o deslocamento Y para cada coluna de imagens criar efeito de movimento desalinhado (parallax)
       const aboutImagCols = [
         { id: "about-imgs-col-1", y: -500 },
         { id: "about-imgs-col-2", y: -250 },
@@ -105,13 +120,14 @@ export const Testescroll = () => {
           y,
           scrollTrigger: {
             trigger: ".about",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
+            start: "top bottom", // Começa quando a seção about aparece no fundo
+            end: "bottom top", // Termina quando ela sai pelo topo
+            scrub: true, // Sincroniza movimento com o scroll
           },
         })
       })
 
+      // Cleanup: Remove callbacks e instâncias ao desmontar o componente
       return () => {
         lenis.destroy()
         gsap.ticker.remove(tickerCallback)
@@ -124,9 +140,14 @@ export const Testescroll = () => {
     <div ref={containerRef}>
       <section className="hero">
         <div className="hero-img">
-          <img
-            src="https://media.istockphoto.com/id/1428412216/pt/foto/a-male-chef-pouring-sauce-on-meal.jpg?s=1024x1024&w=is&k=20&c=PB_lWH8c6CPj58jQqHLcibJyWqtoaKFTAprQx3GM_tM="
-            alt=""
+          <video
+            src="https://www.pexels.com/pt-br/download/video/4253350/"
+            // poster="/hero-poster.png"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
           />
         </div>
         <div className="hero-header">
@@ -139,121 +160,70 @@ export const Testescroll = () => {
 
       <section className="about">
         <div className="about-images">
-          <div className="about-imgs-col" id="about-imgs-col-1">
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
+          {[
+            [
+              { type: "image", src: "/pexels-1.jpg" },
+              // { type: "video", src: "/video1.mp4" },
+              { type: "image", src: "/pexels-2.jpg" },
+              { type: "image", src: "/pexels-3.jpg" },
+              { type: "image", src: "/pexels-4.jpg" },
+              { type: "image", src: "/pexels-5.jpg" },
+            ],
+            [
+              { type: "image", src: "/pexels-6.jpg" },
+              { type: "video", src: "/video-2.mp4" },
+              { type: "image", src: "/pexels-7.jpg" },
+              { type: "image", src: "/pexels-8.jpg" },
+              // { type: "image", src: "/pexels-9.jpg" },
+              { type: "image", src: "/pexels-10.jpg" },
+              { type: "video", src: "https://www.pexels.com/pt-br/download/video/7048836/" },
+            ],
+            [
+              { type: "image", src: "/pexels-11.jpg" },
+              { type: "image", src: "/pexels-12.jpg" },
+              { type: "video", src: "/video-3.mp4" },
+              // { type: "image", src: "/pexels-13.jpg" },
+              { type: "image", src: "/pexels-14.jpg" },
+              { type: "video", src: "https://www.pexels.com/pt-br/download/video/5223106/" },
+            ],
+            [
+              { type: "image", src: "/pexels-16.jpg" },
+              { type: "video", src: "/video-4.mp4" },
+              // { type: "image", src: "/pexels-17.jpg" },
+              { type: "image", src: "/pexels-18.jpg" },
+              { type: "video", src: "/video-5.mp4" },
+              { type: "image", src: "/pexels-19.jpg" },
+            ],
+          ].map((col, colIndex) => (
+            <div
+              className="about-imgs-col"
+              id={`about-imgs-col-${colIndex + 1}`}
+              key={colIndex}
+            >
+              {col.map((resource, i) => (
+                <div className="img" key={i}>
+                  {resource.type === "image" ? (
+                    <img src={resource.src} alt="" />
+                  ) : (
+                    <video src={resource.src} autoPlay loop muted playsInline preload="none" />
+                  )}
+                </div>
+              ))}
             </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-          </div>
-          <div className="about-imgs-col" id="about-imgs-col-2">
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-          </div>
-          <div className="about-imgs-col" id="about-imgs-col-3">
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-          </div>
-          <div className="about-imgs-col" id="about-imgs-col-4">
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-            <div className="img">
-              <img
-                src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg"
-                alt=""
-              />
-            </div>
-          </div>
+          ))}
         </div>
-        <div className="about-header">
-          <h3>
+        <div className="about-header flex justify-center items-center">
+          <h2 className="text-4xl w-1/2 text-center">
             fragments of motion and atmosphere gathered into a drifting
             collection{" "}
-          </h3>
+          </h2>
         </div>
       </section>
 
+
+
       <section className="outro">
-        <h3>toma no cu the frame settles back into a quiet</h3>
+        <h2>toma no cu the frame settles back into a quiet</h2>
       </section>
     </div>
   )
