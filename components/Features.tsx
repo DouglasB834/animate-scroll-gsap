@@ -37,7 +37,7 @@ export const Features = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-background py-24 md:py-32">
+    <section ref={sectionRef} className="bg-background py-24 md:py-32 relative w-full h-svh">
       <div className="container mx-auto px-6">
         <div className="mb-20 max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
@@ -68,7 +68,7 @@ export const Features = () => {
                 <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
               </svg>
             </div>
-            <h3 className="mb-4 text-xl font-bold">Curadoria Inteligente</h3>
+            <h3 className="mb-4 text-xl font-bold tracking-[-0.3rem] leading-none">Curadoria Inteligente</h3>
             <p className="text-muted-foreground group-hover:text-white/80">
               Lugares selecionados que combinam com o perfil do casal.
             </p>
@@ -89,7 +89,7 @@ export const Features = () => {
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
               </svg>
             </div>
-            <h3 className="mb-4 text-xl font-bold">Segurança e Conforto</h3>
+            <h3 className="mb-4 text-xl font-bold tracking-[-0.3rem] leading-none">Segurança e Conforto</h3>
             <p className="text-muted-foreground group-hover:text-white/80">
               Ambientes verificados para garantir a melhor experiência.
             </p>
@@ -111,7 +111,7 @@ export const Features = () => {
                 <path d="M12 8v4l3 3" />
               </svg>
             </div>
-            <h3 className="mb-4 text-xl font-bold">Reserva em Segundos</h3>
+            <h3 className="mb-4 text-xl font-bold tracking-[-0.3rem] leading-none">Reserva em Segundos</h3>
             <p className="text-muted-foreground group-hover:text-white/80">
               Rapidez e praticidade para você focar no que importa.
             </p>

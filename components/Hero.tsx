@@ -149,7 +149,7 @@ export const Hero = () => {
           <div className="mb-4 inline-block rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-white backdrop-blur-md">
             Riff Principal • Descoberta Criativa
           </div>
-          <h1 className="max-w-4xl text-5xl font-bold tracking-tight text-white md:text-8xl">
+          <h1 className="max-w-4xl text-5xl font-bold tracking-tight leading-none text-white md:text-8xl">
             {CONTENT.hero.title}
           </h1>
           <p className="mt-8 max-w-2xl text-lg text-white/90 md:text-2xl leading-relaxed">

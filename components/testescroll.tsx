@@ -37,7 +37,7 @@ export const Testescroll = () => {
       ScrollTrigger.create({
         trigger: ".hero",
         start: "top, top", // Inicia quando o topo da hero encosta no topo da tela
-        end: `+${window.innerHeight * 2.4}px`, // Estende o scroll da hero por 3.5 viewports == onde vai parar final 
+        end: `+${window.innerHeight * 2.2}px`, // Estende o scroll da hero por 3.5 viewports == onde vai parar final 
         pin: true, // "Fixa" a seção no lugar enquanto o scroll acontece
         pinSpacing: false, // Permite que a seção seguinte suba "por baixo" ou acompanhe sem espaços
         scrub: 1, // Suaviza a animação com base no movimento do scroll
@@ -97,7 +97,7 @@ export const Testescroll = () => {
           // (4) Animação da Imagem Central: diminui e ganha borda arredondada
           const heroImgProgress = Math.max(
             0,
-            Math.min((progress - 0.51) / 0.29, 1) // Janela de animação: de 71% a 100%
+            Math.min((progress - 0.51) / 0.40, 1) // Janela de animação: de 71% a 100%
           )
           // Interpola o tamanho da imagem da viewport inteira para 150px
           const heroImageWidth = gsap.utils.interpolate(
@@ -154,8 +154,8 @@ export const Testescroll = () => {
 
   return (
     <div ref={containerRef}>
-      <section className="hero">
-        <div className="hero-img">
+      <section className="hero relative w-full h-svh max-[1000px]:z-2">
+        <div className="hero-img absolute top-1/2 left-1/2 w-full h-full -translate-x-1/2 -translate-y-1/2 overflow-hidden will-change-[transform,opacity,width,height]">
           <video
             src="https://www.pexels.com/pt-br/download/video/4253350/"
             // poster="/hero-poster.png"
@@ -164,21 +164,25 @@ export const Testescroll = () => {
             muted
             playsInline
             preload="metadata"
+            className="h-full w-full object-cover"
           />
         </div>
-        <div className="hero-header text-white">
-          <h1>A study of motion with gsap <br/> 
+        <div className="hero-header text-white items-center absolute w-full h-full p-16 flex sm:items-end will-change-[transform,opacity,width,height]">
+          <h1 className=" sm:w-[74%] sm:text-[5rem] font-normal tracking-[-0.3rem] leading-none max-[1000px]:w-full max-[1000px]:text-[2.4rem] max-[1000px]:p-8">
+            A study of motion with gsap <br />
             Encontre seu Proximo Restaurante favorito
           </h1>
           <p></p>
         </div>
-        <div className="hero-copy">
-          <h3>the moment here stillness tranck Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi tenetur fugiat vel!</h3>
+        <div className="hero-copy absolute w-full h-full p-16 flex items-end will-change-[transform,opacity,width,height]">
+          <h3 className="w-[50%] text-[3rem] font-normal tracking-[-0.3rem] leading-none max-[1000px]:w-full max-[1000px]:text-[2rem] max-[1000px]:p-8">
+            the moment here stillness tranck Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi tenetur fugiat vel!
+          </h3>
         </div>
       </section>
 
-      <section className="about">
-        <div className="about-images">
+      <section className="about relative w-full h-svh mt-[140svh] overflow-hidden flex items-center justify-center text-center">
+        <div className="about-images p-16 w-full h-full flex justify-between items-center will-change-transform">
           {[
             [
               { type: "image", src: "/pexels-1.jpg" },
@@ -215,24 +219,35 @@ export const Testescroll = () => {
             ],
           ].map((col, colIndex) => (
             <div
-              className="about-imgs-col"
+              className="about-imgs-col relative h-[125%] flex flex-col justify-around will-change-transform"
               id={`about-imgs-col-${colIndex + 1}`}
               key={colIndex}
             >
               {col.map((resource, i) => (
-                <div className="img" key={i}>
+                <div
+                  className="img w-[125px] rounded-[10px] overflow-hidden max-[1000px]:w-[75px] max-[1000px]:h-[75px] max-[1000px]:opacity-25 max-[1000px]:filter max-[1000px]:saturate-0"
+                  key={i}
+                >
                   {resource.type === "image" ? (
-                    <img src={resource.src} alt="" />
+                    <img src={resource.src} alt="" className="h-full w-full object-cover" />
                   ) : (
-                    <video src={resource.src} autoPlay loop muted playsInline preload="none" />
+                    <video
+                      src={resource.src}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="none"
+                      className="h-full w-full object-cover"
+                    />
                   )}
                 </div>
               ))}
             </div>
           ))}
         </div>
-        <div className="about-header flex justify-center items-center">
-          <h2 className="text-4xl w-1/2 text-center">
+        <div className="about-header  absolute top-[55%] xl:top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  w-11/12 xl:w-[50%] flex justify-center items-center">
+          <h2 className=" text-2xl md:text-4xl md:w-1/2 text-center">
             fragments of motion and atmosphere gathered into a drifting
             collection{" "}
           </h2>
@@ -241,7 +256,7 @@ export const Testescroll = () => {
 
 
 
-      <section className="outro">
+      <section className="outro relative w-full h-svh flex items-center justify-center text-center bg-[#cecec61b]">
         <h2>toma no cu the frame settles back into a quiet</h2>
       </section>
     </div>
