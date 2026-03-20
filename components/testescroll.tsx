@@ -37,7 +37,7 @@ export const Testescroll = () => {
       ScrollTrigger.create({
         trigger: ".hero",
         start: "top, top", // Inicia quando o topo da hero encosta no topo da tela
-        end: `+${window.innerHeight * 3.5}px`, // Estende o scroll da hero por 3.5 viewports
+        end: `+${window.innerHeight * 2.4}px`, // Estende o scroll da hero por 3.5 viewports == onde vai parar final 
         pin: true, // "Fixa" a seção no lugar enquanto o scroll acontece
         pinSpacing: false, // Permite que a seção seguinte suba "por baixo" ou acompanhe sem espaços
         scrub: 1, // Suaviza a animação com base no movimento do scroll
@@ -46,7 +46,23 @@ export const Testescroll = () => {
 
           // (1) Animação do Header (Título H1): sobe conforme o scroll
           const heroHeaderProgress = Math.min(progress / 0.29, 1) // Completa aos 29% do scroll
-          gsap.set(".hero-header", { yPercent: -heroHeaderProgress * 100 })
+          gsap.set(".hero-header", { 
+            yPercent: - heroHeaderProgress * 100,
+          })
+
+          // (1b) Opacidade separada: começa a sumir de 15% a 29% do scroll
+          const fadeStart = 0.10  // quando começa a sumir
+          const fadeEnd = 0.24    // quando some de vez
+          const headerOpacityProgress = Math.max(
+            0,
+            Math.min((progress - fadeStart) / (fadeEnd - fadeStart), 1)
+          )
+          const headerOpacity = 1 - headerOpacityProgress
+          gsap.set(".hero-header", {
+            yPercent: -heroHeaderProgress * 100,
+            opacity: headerOpacity,
+          })
+
 
           // (2) Animação das Palavras (Subtitle): aparecem gradualmente
           const heroWordsProgress = Math.max(
@@ -54,7 +70,7 @@ export const Testescroll = () => {
             Math.min((progress - 0.20) / 0.21, 1) // Janela de animação: de 20% a 41% do progresso total
           )
           const totalWord = heroCopySplit.words.length
-
+          //fn para opaciade  
           heroCopySplit.words.forEach((word, i) => {
             const wordStart = i / totalWord
             const wordEnd = (i + 1) / totalWord
@@ -70,10 +86,10 @@ export const Testescroll = () => {
           })
 
           // (3) Visibilidade do Copy: oculta o texto após certo ponto do scroll
-          if (progress > 0.64 && !isHeroCopyHidden) {
+          if (progress > 0.47 && !isHeroCopyHidden) {
             isHeroCopyHidden = true
             gsap.to(".hero-copy h3", { opacity: 0, duration: 0.2 })
-          } else if (progress <= 0.64 && isHeroCopyHidden) {
+          } else if (progress <= 0.47 && isHeroCopyHidden) {
             isHeroCopyHidden = false
             gsap.to(".hero-copy h3", { opacity: 1, duration: 0.2 })
           }
@@ -81,7 +97,7 @@ export const Testescroll = () => {
           // (4) Animação da Imagem Central: diminui e ganha borda arredondada
           const heroImgProgress = Math.max(
             0,
-            Math.min((progress - 0.71) / 0.29, 1) // Janela de animação: de 71% a 100%
+            Math.min((progress - 0.51) / 0.29, 1) // Janela de animação: de 71% a 100%
           )
           // Interpola o tamanho da imagem da viewport inteira para 150px
           const heroImageWidth = gsap.utils.interpolate(
@@ -150,8 +166,11 @@ export const Testescroll = () => {
             preload="metadata"
           />
         </div>
-        <div className="hero-header">
-          <h1>A study of motion with gsap</h1>
+        <div className="hero-header text-white">
+          <h1>A study of motion with gsap <br/> 
+            Encontre seu Proximo Restaurante favorito
+          </h1>
+          <p></p>
         </div>
         <div className="hero-copy">
           <h3>the moment here stillness tranck Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi tenetur fugiat vel!</h3>
