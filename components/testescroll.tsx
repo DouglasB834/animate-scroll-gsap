@@ -158,15 +158,15 @@ export const Testescroll = () => {
         </div>
         <div className="hero-header absolute flex h-full w-full items-center p-16 text-white will-change-[transform,opacity,width,height] sm:items-end">
           <h1 className="leading-none font-normal tracking-[-0.3rem] max-[1000px]:w-full max-[1000px]:p-8 max-[1000px]:text-[2.4rem] sm:w-[74%] sm:text-[5rem]">
-            A study of motion with gsap <br />
-            Encontre seu Proximo Restaurante favorito
+            na RiffPrincipal você <br />
+            Encontra seu próximo restaurante favorito
           </h1>
           <p></p>
         </div>
         <div className="hero-copy absolute flex h-full w-full items-end p-16 will-change-[transform,opacity,width,height]">
           <h3 className="w-[50%] text-[3rem] leading-none font-normal tracking-[-0.3rem] max-[1000px]:w-full max-[1000px]:p-8 max-[1000px]:text-[2rem] text-white">
-            the moment here stillness tranck Lorem ipsum dolor sit amet
-            consectetur adipisicing elit. Modi tenetur fugiat vel!
+            Reserva em Segundos,
+            Rapidez e praticidade para você focar no que importa de verdade.
           </h3>
         </div>
       </section>

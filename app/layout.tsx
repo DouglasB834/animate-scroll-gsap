@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "Um estudo de animações fluidas e performance usando GSAP, ScrollTrigger e Lenis em Next.js.",
 }
 
-const nunitoSans = Nunito_Sans({variable:'--font-sans'})
+const nunitoSans = Nunito_Sans({ variable: '--font-sans' })
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
@@ -19,6 +19,8 @@ const fontMono = Geist_Mono({
 
 import { Navbar } from "@/components/Navbar"
 import { SmoothScroll } from "@/components/SmoothScroll"
+
+import { Intro } from "@/components/Intro"
 
 export default function RootLayout({
   children,
@@ -34,6 +36,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <SmoothScroll>
+            <Intro />
             <Navbar />
             {children}
           </SmoothScroll>

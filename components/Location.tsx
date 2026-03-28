@@ -42,7 +42,7 @@ export const Location = () => {
           experiências gastronômicas únicas para você e quem você ama.
         </p>
       </div>
-      
+
       <div className="w-full h-[60svh] max-w-5xl rounded-2xl overflow-hidden border border-border shadow-2xl relative">
         <Map
           center={[-46.6333, -23.5505]}
