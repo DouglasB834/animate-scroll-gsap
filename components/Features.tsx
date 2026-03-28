@@ -37,7 +37,7 @@ export const Features = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-background py-24 md:py-32 relative w-full h-svh">
+    <section ref={sectionRef} className="bg-background py-24 md:py-32 relative w-full h-svh outro flex items-center justify-center text-center ">
       <div className="container mx-auto px-6">
         <div className="mb-20 max-w-2xl">
           <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">

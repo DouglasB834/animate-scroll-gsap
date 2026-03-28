@@ -135,23 +135,28 @@
   }
 }
 
-
-
-
-
-
-
-
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
 
   body {
-    @apply bg-background text-foreground;
+    background-color: #FDF8F3; /* Soft Cream - Innocence & Professionalism */
+    color: #1A1A1A; /* Dark Charcoal for high contrast */
   }
 
   html {
     @apply font-sans;
   }
+  .maplibregl-popup-content {
+    @apply bg-transparent! shadow-none! p-0! rounded-none!;
+  }
+  .maplibregl-popup-tip {
+    @apply hidden!;
+  }
+}
+
+::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }

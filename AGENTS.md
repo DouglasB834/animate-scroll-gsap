@@ -6,6 +6,10 @@ Este documento organiza as classes e IDs de CSS global usadas pelo componente **
 - `app/globals.css` — estilos globais das seções e componentes
 - `components/testescroll.tsx` — estrutura do hero, about e outro
 
+### Descrição da empresa
+
+Somos uma empresa que pesquisa novas maneiras de descobrir lugares para comer, combinando grandes ideias com design atraente. Nosso principal produto é um aplicativo que você pode usar em qualquer lugar e que implementa novas técnicas criativas. Nosso público-alvo são casais. Queremos transmitir uma sensação de inocência, sem deixar de ser profissionais.
+
 ---
 
 ## Stack de animação (planejada)
