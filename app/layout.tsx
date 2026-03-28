@@ -18,6 +18,7 @@ const fontMono = Geist_Mono({
 })
 
 import { Navbar } from "@/components/Navbar"
+import { SmoothScroll } from "@/components/SmoothScroll"
 
 export default function RootLayout({
   children,
@@ -32,8 +33,10 @@ export default function RootLayout({
     >
       <body>
         <ThemeProvider>
-          <Navbar />
-          {children}
+          <SmoothScroll>
+            <Navbar />
+            {children}
+          </SmoothScroll>
         </ThemeProvider>
       </body>
     </html>

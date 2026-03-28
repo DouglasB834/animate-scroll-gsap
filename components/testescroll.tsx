@@ -4,7 +4,6 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SplitText } from "gsap/SplitText"
 import { useGSAP } from "@gsap/react"
-import Lenis from "lenis"
 import { useRef } from "react"
 import { About } from "./About"
 import { Location } from "./Location"
@@ -16,16 +15,6 @@ export const Testescroll = () => {
 
   useGSAP(
     () => {
-      // --- Configuração do Lenis (Smooth Scroll) ---
-      const lenis = new Lenis()
-      // Sincroniza o ScrollTrigger do GSAP com o scroll do Lenis
-      lenis.on("scroll", () => ScrollTrigger.update())
-
-      // Conecta o GSAP Ticker ao Lenis para que ambos operem no mesmo timing
-      const tickerCallback = (time: number) => lenis.raf(time * 1000)
-      gsap.ticker.add(tickerCallback)
-      gsap.ticker.lagSmoothing(0) // Garante que não haja saltos bruscos se o frame dropar
-
       // --- Efeito de Texto (SplitText) ---
       // Divide o h3 da hero em palavras individuais para animá-las separadamente
       const heroCopySplit = SplitText.create(".hero-copy h3", {
@@ -146,8 +135,7 @@ export const Testescroll = () => {
 
       // Cleanup: Remove callbacks e instâncias ao desmontar o componente
       return () => {
-        lenis.destroy()
-        gsap.ticker.remove(tickerCallback)
+        // Cleanup global handles the rest
       }
     },
     { scope: containerRef }

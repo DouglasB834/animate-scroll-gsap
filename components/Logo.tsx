@@ -9,7 +9,7 @@ export const Logo = ({ className = "" }: { className?: string }) => {
         viewBox="0 0 40 40"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="text-primary"
+        className="text-primary logo-svg transition-colors duration-300"
       >
         <path
           d="M20 5C11.7157 5 5 11.7157 5 20C5 28.2843 11.7157 35 20 35C28.2843 35 35 28.2843 35 20"
@@ -34,7 +34,7 @@ export const Logo = ({ className = "" }: { className?: string }) => {
           strokeLinecap="round"
         />
       </svg>
-      <span className="text-xl font-bold tracking-tight text-foreground">
+      <span className="text-xl font-bold tracking-tight text-foreground logo-text-span transition-colors duration-300">
         Riff<span className="text-primary">Principal</span>
       </span>
     </div>

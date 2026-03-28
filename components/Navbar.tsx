@@ -5,7 +5,6 @@ import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Logo } from "./Logo"
-import Link from "next/link"
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
@@ -15,44 +14,65 @@ export const Navbar = () => {
 
   useGSAP(
     () => {
-      // Timeline for the shrink animation
+      // --- 1. Animação de Encolhimento (Shrink) ---
+      // Esta timeline controla a transição da barra larga para a barra compacta (pill)
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: "body",
-          start: "top -50", // Starts after 50px of scroll
-          end: "top -200", // Completes at 200px
-          scrub: 1,
+          start: "top -50", // Inicia após 50px de scroll
+          end: "top -200", // Finaliza aos 200px
+          scrub: 1, // Suaviza a animação com o scroll
         },
       })
 
       tl.to(navRef.current, {
-        paddingTop: "0.75rem",
-        paddingBottom: "0.75rem",
-        backgroundColor: "rgba(253, 248, 243, 0.9)", // Brand Cream
-        backdropFilter: "blur(12px)",
-        boxShadow: "0 10px 30px -10px rgba(0,0,0,0.1)",
-        borderRadius: "9999px",
-        marginTop: "1rem",
-        width: "auto",
-        minWidth: "500px",
-        left: "50%",
-        xPercent: -50,
-        height: "auto",
-        color: "#1A1A1A",
+        paddingTop: "0.6rem", // Reduz o respiro vertical
+        paddingBottom: "0.6rem",
+        backgroundColor: "rgba(26, 26, 26, 0.85)", // Tom escuro com transparência (blur)
+        backdropFilter: "blur(12px)", // Efeito de vidro fosco
+        boxShadow: "0 10px 30px -10px rgba(0,0,0,0.3)",
+        borderRadius: "9999px", // Transforma em formato "pílula"
+        marginTop: "1rem", // Afasta um pouco do topo
+        width: "90%", // Fica um pouco menor que a largura total
+        maxWidth: "600px", // Limita a expansão lateral no modo compacto
+        color: "#FFFFFF", // Texto branco para contraste no fundo escuro
       })
 
+      // Ajusta o tamanho da fonte dos links para ocupar menos espaço
       tl.to(".nav-link", {
-        fontSize: "0.875rem",
-        color: "#1A1A1A",
+        fontSize: "0.85rem",
+        color: "#FFFFFF",
       }, "<")
 
-      tl.to(".logo-text", {
-        color: "#1A1A1A",
+      // Reduz o tamanho do logo
+      tl.to(".logo-svg", {
+        scale: 0.7,
       }, "<")
 
-      tl.to(".logo-container", {
-        scale: 0.8,
+      // Ajusta a cor do texto do logo (se houver)
+      tl.to(".logo-text-span", {
+        color: "#FFFFFF",
       }, "<")
+
+      // --- 2. Comportamento de Mostrar/Esconder no Scroll ---
+      // Usamos o evento de atualização global para reagir instantaneamente à direção do scroll
+      ScrollTrigger.create({
+        onUpdate: (self) => {
+          // Se estiver rolando muito perto do topo, sempre mostra a barra original
+          if (self.scroll() < 100) {
+             gsap.to(containerRef.current, { yPercent: 0, duration: 0.3, overwrite: true })
+             return
+          }
+
+          if (self.direction === 1) {
+            // Rolar para baixo (esconde rápido para limpar a visão)
+            gsap.to(containerRef.current, { yPercent: -120, duration: 0.2, overwrite: true })
+          } else if (self.direction === -1) {
+            // Rolar para cima (mostra imediatamente para facilitar a navegação)
+            gsap.to(containerRef.current, { yPercent: 0, duration: 0.2, overwrite: true })
+          }
+        }
+      })
     },
     { scope: containerRef }
   )
@@ -63,30 +83,46 @@ export const Navbar = () => {
     { name: "Location", href: "#location" },
   ]
 
+  // Função para scroll suave usando Lenis (instância global capturada no app/layout)
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    const target = document.querySelector(href)
+    if (target && (window as any).lenis) {
+      (window as any).lenis.scrollTo(target, {
+        offset: 0,
+        duration: 2, // Duração fluida para o movimento não ser brusco
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Easing personalizado
+      })
+    }
+  }
+
   return (
+    // Container fixo no topo. yPercent é usado para esconder/mostrar via GSAP.
     <div ref={containerRef} className="fixed top-0 left-0 w-full z-[100] flex justify-center px-4 pointer-events-none">
       <nav
         ref={navRef}
-        className="flex w-full items-center justify-between px-8 py-6 transition-all duration-300 pointer-events-auto text-white"
+        className="flex w-full items-center justify-between px-8 py-6 pointer-events-auto text-white"
         style={{ width: "100%", maxWidth: "1400px" }}
       >
         <div className="logo-container flex items-center">
-          <Logo className="scale-90 origin-left logo-text" />
+          {/* Logo component customizado com classes para animação */}
+          <Logo className="logo-svg origin-left" />
         </div>
 
         <div className="flex items-center gap-8">
           {navLinks.map((link) => (
-            <Link
+            <a
               key={link.name}
               href={link.href}
-              className="nav-link text-lg font-medium tracking-tight text-foreground/80 hover:text-foreground transition-colors"
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="nav-link text-lg font-medium tracking-tight text-white/80 hover:text-white transition-colors cursor-pointer"
             >
               {link.name}
-            </Link>
+            </a>
           ))}
-          
-          <button className="hidden md:block bg-primary text-primary-foreground px-6 py-2 rounded-full font-medium hover:opacity-90 transition-opacity">
-            Começar
+
+          <button className="hidden md:block bg-primary text-primary-foreground px-6 py-2 rounded-full font-medium hover:scale-105 transition-transform">
+            Get Started
           </button>
         </div>
       </nav>
