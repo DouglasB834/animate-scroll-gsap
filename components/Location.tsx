@@ -1,39 +1,32 @@
-"use client"
 
-import React from "react"
-import { Map, MapControls, MapClusterLayer } from "./ui/map"
+import { useEffect, useRef, useState } from "react"
+import { MapRef } from "./ui/map"
+import { LocationMap } from "./locations/locationmap";
 
-const MOCK_DATA: GeoJSON.FeatureCollection<GeoJSON.Point> = {
-  type: "FeatureCollection",
-  features: [
-    {
-      type: "Feature",
-      properties: { id: 1, name: "Restaurante A" },
-      geometry: { type: "Point", coordinates: [-46.6333, -23.5505] }, // São Paulo example
-    },
-    {
-      type: "Feature",
-      properties: { id: 2, name: "Restaurante B" },
-      geometry: { type: "Point", coordinates: [-46.635, -23.552] },
-    },
-    {
-      type: "Feature",
-      properties: { id: 3, name: "Restaurante C" },
-      geometry: { type: "Point", coordinates: [-46.638, -23.555] },
-    },
-    {
-      type: "Feature",
-      properties: { id: 4, name: "Restaurante D" },
-      geometry: { type: "Point", coordinates: [-46.640, -23.548] },
-    },
-  ],
-}
+const styles = {
+  default: undefined,
+  openstreetmap: "https://tiles.openfreemap.org/styles/bright",
+  openstreetmap3d: "https://tiles.openfreemap.org/styles/liberty",
+};
 
+
+type StyleKey = keyof typeof styles;
 export const Location = () => {
+
+  const mapRef = useRef<MapRef>(null);
+  const [style, setStyle] = useState<StyleKey>("default");
+  const selectedStyle = styles[style];
+  const is3D = style === "openstreetmap3d";
+
+  useEffect(() => {
+    mapRef.current?.easeTo({ pitch: is3D ? 60 : 0, duration: 500 });
+  }, [is3D]);
+
+
   return (
     <section
       id="location"
-      className="location relative flex h-svh w-full flex-col items-center justify-center bg-[#cecec61b] text-center px-8"
+      className="location relative flex h-svh w-full flex-col items-center justify-center  text-center px-8"
     >
       <div className="mb-8 max-w-2xl">
         <h2 className="text-4xl font-normal tracking-tight mb-4">Descubra Novos Sabores</h2>
@@ -42,8 +35,10 @@ export const Location = () => {
           experiências gastronômicas únicas para você e quem você ama.
         </p>
       </div>
+      <div>aqui</div>
+      <LocationMap />
 
-      <div className="w-full h-[60svh] max-w-5xl rounded-2xl overflow-hidden border border-border shadow-2xl relative">
+      {/* <div className="w-full h-[60svh] max-w-5xl rounded-2xl overflow-hidden border border-border shadow-2xl relative">
         <Map
           center={[-46.6333, -23.5505]}
           zoom={13}
@@ -56,7 +51,7 @@ export const Location = () => {
             pointColor="#db2777"
           />
         </Map>
-      </div>
+      </div> */}
     </section>
   )
 }

@@ -118,17 +118,21 @@
 #about-imgs-col-1 {
   transform: translateY(1000px)
 }
+
 #about-imgs-col-2 {
   transform: translateX(-225px) translateY(500px)
 }
+
 #about-imgs-col-3 {
   transform: translateX(225px) translateY(500px)
 }
+
 #about-imgs-col-4 {
-  transform:  translateY(1000px)
+  transform: translateY(1000px)
 }
 
-@media (max-width: 1000px){
+@media (max-width: 1000px) {
+
   #about-imgs-col-2,
   #about-imgs-col-3 {
     transform: translateX(0px) translateY(500px)
@@ -141,8 +145,10 @@
   }
 
   body {
-    background-color: #FDF8F3; /* Soft Cream - Innocence & Professionalism */
-    color: #1A1A1A; /* Dark Charcoal for high contrast */
+    background-color: #FDF8F3;
+    /* Soft Cream - Innocence & Professionalism */
+    color: #1A1A1A;
+    /* Dark Charcoal for high contrast */
     overflow-x: hidden;
   }
 
@@ -150,15 +156,18 @@
     @apply font-sans;
     overflow-x: hidden;
   }
+
   .maplibregl-popup-content {
-    @apply bg-transparent! shadow-none! p-0! rounded-none!;
+    @apply !bg-transparent !shadow-none !p-0 !rounded-none;
   }
+
   .maplibregl-popup-tip {
-    @apply hidden!;
+    @apply !hidden;
   }
 }
 
-::view-transition-old(root), ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

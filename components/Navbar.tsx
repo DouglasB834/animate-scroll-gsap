@@ -60,8 +60,8 @@ export const Navbar = () => {
         onUpdate: (self) => {
           // Se estiver rolando muito perto do topo, sempre mostra a barra original
           if (self.scroll() < 100) {
-             gsap.to(containerRef.current, { yPercent: 0, duration: 0.3, overwrite: true })
-             return
+            gsap.to(containerRef.current, { yPercent: 0, duration: 0.3, overwrite: true })
+            return
           }
 
           if (self.direction === 1) {
